@@ -1,0 +1,12 @@
+# Состояние окон Obsidian — у каждого устройства своё, в git не нужно
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Корзина Obsidian
+.trash/
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini
