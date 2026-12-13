@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, лекция3]
+tags: [мтап, понятие, лекция3, блок1]
 aliases: [CAS, Compare-and-Swap, Compare and swap, CompareExchange, Interlocked.CompareExchange, Сравнить и обменять]
 ---
 

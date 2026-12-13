@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, лекция3]
+tags: [мтап, понятие, лекция3, блок1]
 aliases: [Lock-free, Wait-free, Lock free, Wait free]
 ---
 
@@ -17,6 +17,27 @@ aliases: [Lock-free, Wait-free, Lock free, Wait free]
 - Wait-free ⊂ lock-free: всякий wait-free алгоритм является lock-free.
 - Wait-free — «серьёзная вещь», классический пример сходу сложно привести.
 - Пример lock-free — [[CAS-цикл]]: при конфликте какой-то поток точно успешно сделал CAS, но конкретный поток теоретически может повторять бесконечно.
+
+## Пример на C#
+```csharp
+// Lock-free: CAS-цикл. Кто-то всегда успевает, но конкретный поток может крутиться долго.
+int balance = 100;
+bool TryWithdraw(int amount)
+{
+    var spin = new SpinWait();
+    while (true)
+    {
+        var local = balance;
+        if (local < amount) return false;
+        if (Interlocked.CompareExchange(ref balance, local - amount, local) == local) return true;
+        spin.SpinOnce();   // проиграли гонку — пауза и новая попытка
+    }
+}
+
+// Wait-free: одна атомарная инструкция, каждый поток завершает за 1 шаг, без повторов
+Interlocked.Increment(ref counter);
+```
+(На x86 `Interlocked.Increment` — одна инструкция `lock xadd`, поэтому она wait-free. CAS-цикл — только lock-free.)
 
 ## Связи
 [[Неблокирующая синхронизация]] · [[CAS (Compare-and-Swap)]] · [[CAS-цикл]] · [[Лекция 3 — Дедлоки и неблокирующая синхронизация]]

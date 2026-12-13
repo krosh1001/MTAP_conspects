@@ -22,5 +22,23 @@ aliases: [MaxDegreeOfParallelism, TaskScheduler, Степень параллел
 ## TaskScheduler
 Управляет тем, **как задачи раскладываются** на исполнение: по одному, пачками, в каком порядке. Близко к [[Partitioners]].
 
+## Пример на C#
+```csharp
+using var cts = new CancellationTokenSource();
+var options = new ParallelOptions
+{
+    MaxDegreeOfParallelism = 4,        // не больше 4 итераций одновременно
+    CancellationToken = cts.Token,     // мягкая остановка снаружи
+};
+try
+{
+    Parallel.For(0, 1_000_000, options, i => Process(i));
+}
+catch (OperationCanceledException)     // cts.Cancel() → новые итерации не стартуют
+{
+    Console.WriteLine("Остановлено");
+}
+```
+
 ## Связи
 [[Parallel.Invoke]] · [[Parallel.For и Parallel.ForEach]] · [[Parallel.ForEachAsync]] · [[Partitioners]] · [[CancellationToken]] · [[Лекция 5 — Thread pool и data parallelism]]

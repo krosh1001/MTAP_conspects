@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, лекция3]
+tags: [мтап, понятие, лекция3, блок1]
 aliases: [Interlocked.Add, Interlocked.Increment, Interlocked.Exchange]
 ---
 

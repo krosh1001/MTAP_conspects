@@ -25,5 +25,25 @@ aliases: [ABA, ABA problem, Use after free]
 ## Use-after-free (C++)
 Если CAS-цикл написать на C++ с сырыми указателями, можно обратиться к памяти, которую уже пометили как свободную. Нужны «плюсовые навороты» — умные указатели со счётчиком ссылок и т.п.
 
+## Версионирование в C#
+```csharp
+// Пара «значение + версия» в одном неизменяемом объекте.
+// CAS сравнивает ССЫЛКИ: новый объект при каждой записи ⇒ ABA невозможна.
+sealed record Versioned(int Value, long Version);
+
+Versioned state = new(0, 0);
+
+void Set(int value)
+{
+    while (true)
+    {
+        var old = state;                                    // локальная копия
+        var next = new Versioned(value, old.Version + 1);   // версия всегда растёт
+        if (Interlocked.CompareExchange(ref state, next, old) == old) break;
+    }
+}
+```
+Даже если значение вернулось к прежнему (`A → B → A`), объект и версия уже другие, и устаревший CAS не пройдёт.
+
 ## Связи
 [[CAS (Compare-and-Swap)]] · [[CAS-цикл]] · [[Лекция 4 — Advanced-синхронизация и producer-consumer]]

@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, лекция1]
+tags: [мтап, понятие, лекция1, блок1]
 aliases: [GIL, Global Interpreter Lock]
 ---
 

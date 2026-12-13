@@ -20,5 +20,17 @@ aliases: [Starvation, Голодание пула, Thread pool starvation, Тр�
 
 Обе причины — концептуально неправильное использование пула. Найти обычно несложно по признакам, исправить тоже: пересмотреть, как ставятся и забираются задачи. Для IO-ожиданий — асинхронность (будет позже).
 
+## Пример на C#
+```csharp
+// Плохо: каждая задача держит поток пула, пока ждёт сеть (sync over async)
+for (var i = 0; i < 1000; i++)
+    Task.Run(() => httpClient.GetStringAsync(url).Result);   // поток заблокирован
+
+// Хорошо: поток освобождается на время ожидания
+for (var i = 0; i < 1000; i++)
+    Task.Run(async () => await httpClient.GetStringAsync(url));
+```
+Голодание видно и без сети: 64 задачи по `Thread.Sleep(1000)` на 16 ядрах выполняются ~4 с вместо ~1 с, потому что пул добавляет потоки сверх `MinThreads` медленно ✅ → [[MinThreads и MaxThreads]].
+
 ## Связи
 [[Thread pool]] · [[MinThreads и MaxThreads]] · [[Переключение контекста]] · [[Data parallelism и task parallelism]] · [[Лекция 5 — Thread pool и data parallelism]]

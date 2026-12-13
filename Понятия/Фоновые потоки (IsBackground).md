@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, лекция1, лекция2]
+tags: [мтап, понятие, лекция1, лекция2, блок1]
 aliases: [IsBackground, Фоновый поток, Background thread, Foreground thread]
 ---
 
@@ -19,6 +19,19 @@ aliases: [IsBackground, Фоновый поток, Background thread, Foreground
 
 > [!warning] Уточнение
 > Классическое определение: **зомби** в Linux — это *завершившийся дочерний* процесс, чей код возврата ещё не прочитал родитель (запись в таблице процессов осталась). Процессы в Linux образуют дерево: у каждого есть родитель.
+
+## Пример на C#
+```csharp
+var t = new Thread(() => { Thread.Sleep(500); Console.WriteLine("worker"); })
+{
+    IsBackground = true      // false (по умолчанию) — процесс дождётся потока
+};
+t.Start();
+Console.WriteLine("main");
+// IsBackground = true  → напечатает только "main" ✅
+// IsBackground = false → "main", затем "worker" ✅
+```
+Потоки пула (`Task.Run`, `ThreadPool.QueueUserWorkItem`) всегда фоновые.
 
 ## Связи
 [[Поток]] · [[Thread и Task]] · [[Лекция 1 — Процессы и потоки]]

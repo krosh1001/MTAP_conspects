@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, примитив, лекция2, лекция3]
+tags: [мтап, понятие, примитив, лекция2, лекция3, блок1]
 aliases: [Semaphore, SemaphoreSlim, Семафор, initialCount, maxCount]
 ---
 

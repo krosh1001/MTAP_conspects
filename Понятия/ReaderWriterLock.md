@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, примитив, лекция2]
+tags: [мтап, понятие, примитив, лекция2, блок1]
 aliases: [ReaderWriterLockSlim, RW lock, Читатели-писатели, EnterReadLock, EnterWriteLock]
 ---
 

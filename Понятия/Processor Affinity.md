@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, лекция1]
+tags: [мтап, понятие, лекция1, блок1]
 aliases: [Affinity, ProcessorAffinity, Привязка к ядрам]
 ---
 

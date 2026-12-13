@@ -42,5 +42,23 @@ Worker 3: Autopilot    ─┘
 
 > Лекция 5 — про data parallelism, все остальные лекции — про task parallelism.
 
+## Пример на C#
+```csharp
+// Data parallelism: одна и та же операция над каждым элементом массива
+var lines = File.ReadAllLines("app.log");
+var errors = new ConcurrentBag<string>();
+Parallel.ForEach(lines, line =>
+{
+    if (line.Contains("ERROR")) errors.Add(line);
+});
+
+// Task parallelism: разные задачи с зависимостями (граф)
+var user = await AuthenticateAsync(request);              // сначала аутентификация
+var profileTask = LoadProfileAsync(user);                 // потом параллельно
+var ordersTask  = LoadOrdersAsync(user);                  // разные загрузки
+await Task.WhenAll(profileTask, ordersTask);
+return Render(profileTask.Result, ordersTask.Result);     // сборка ждёт обе
+```
+
 ## Связи
 [[Многопоточность, конкурентность, параллелизм]] · [[Partitioners]] · [[Лекция 5 — Thread pool и data parallelism]]

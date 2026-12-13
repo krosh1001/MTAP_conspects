@@ -46,5 +46,34 @@ Monitor.Exit(lockObj)
 > [!warning] Pulse до Wait теряется
 > У Monitor **нет памяти** сигнала. Если `Pulse` случился, когда никто ещё не ждёт, он просто пропадёт, и поток, позже вызвавший `Wait`, может уснуть навсегда (демо `PulseBeforeWait` в примерах). Поэтому перед `Wait` всегда проверяют **условие** (есть ли задачи в очереди), а не ждут вслепую. `AutoResetEvent`, наоборот, «запоминает» `Set()`.
 
+## Пример на C#
+```csharp
+var queue = new Queue<int>();
+var sync = new object();
+
+// consumer
+new Thread(() =>
+{
+    while (true)
+    {
+        int item;
+        lock (sync)
+        {
+            while (queue.Count == 0)     // while, а не if: проснулись — проверяем снова
+                Monitor.Wait(sync);      // отпускаем lock и спим до Pulse
+            item = queue.Dequeue();      // снова владеем lock
+        }
+        Console.WriteLine(item);         // обработка — вне lock
+    }
+}) { IsBackground = true }.Start();
+
+// producer
+lock (sync)
+{
+    queue.Enqueue(42);
+    Monitor.Pulse(sync);                 // разбудить одного ждущего
+}                                        // он продолжит только после выхода отсюда
+```
+
 ## Связи
 [[Monitor]] · [[Producer-consumer]] · [[AutoResetEvent и ManualResetEvent]] · [[Thread pool]] · [[Лекция 4 — Advanced-синхронизация и producer-consumer]]

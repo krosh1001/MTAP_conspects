@@ -1,5 +1,5 @@
 ---
-tags: [мтап, понятие, лекция3]
+tags: [мтап, понятие, лекция3, блок1]
 aliases: [Double check, Double-checked locking, Дабл чек, Двойная проверка]
 ---
 
