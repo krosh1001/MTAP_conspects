@@ -21,4 +21,4 @@ aliases: [Starvation, Голодание пула, Thread pool starvation, Тр�
 Обе причины — концептуально неправильное использование пула. Найти обычно несложно по признакам, исправить тоже: пересмотреть, как ставятся и забираются задачи. Для IO-ожиданий — асинхронность (будет позже).
 
 ## Связи
-[[Thread pool]] · [[Переключение контекста]] · [[Data parallelism и task parallelism]] · [[Лекция 5 — Thread pool и data parallelism]]
+[[Thread pool]] · [[MinThreads и MaxThreads]] · [[Переключение контекста]] · [[Data parallelism и task parallelism]] · [[Лекция 5 — Thread pool и data parallelism]]

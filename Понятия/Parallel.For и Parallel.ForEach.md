@@ -53,4 +53,4 @@ Parallel.ForEach(items, _ => Interlocked.Increment(ref a)); // ✅ атомар�
 Есть и параллельный LINQ (`.AsParallel()`) со своими подводными камнями → [[PLINQ]].
 
 ## Связи
-[[Parallel.Invoke]] · [[Partitioners]] · [[AggregateException]] · [[Лекция 5 — Thread pool и data parallelism]]
+[[Parallel.Invoke]] · [[Parallel.ForEachAsync]] · [[Partitioners]] · [[AggregateException]] · [[Лекция 5 — Thread pool и data parallelism]]

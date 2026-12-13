@@ -37,4 +37,4 @@ if (completed == budget && !request.IsCompleted)
 `CancellationToken` передают внутрь запроса. Например, токен от `new CancellationTokenSource(timeout)` сам перейдёт в отменённое состояние по истечении таймаута → [[ParallelOptions]].
 
 ## Связи
-[[Task Parallel Library]] · [[async и await]] · [[Лекция 7 — Task API и async-await]]
+[[Task Parallel Library]] · [[async и await]] · [[CancellationToken]] · [[Parallel.ForEachAsync]] · [[Лекция 7 — Task API и async-await]]

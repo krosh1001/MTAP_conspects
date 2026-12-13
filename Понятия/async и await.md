@@ -1,6 +1,6 @@
 ---
 tags: [мтап, понятие, лекция7, блок3]
-aliases: [async, await, async/await, Асинхронное ожидание, GetAwaiter().GetResult(), WaitAsync, APM, BeginWrite]
+aliases: [async, await, async/await, Асинхронное ожидание, GetAwaiter().GetResult(), APM, BeginWrite]
 ---
 
 # async и await
@@ -46,7 +46,7 @@ static async Task WriteReadWriteAsync(string file, byte[] data)
 > ```csharp
 > lock (obj) { await DoAsync(); }  // ошибка компиляции CS1996
 > ```
-> `lock` захватывает **конкретный** поток, а после `await` продолжение может выполнить другой. Это противоречит определению критической секции. Как совмещать блокировки и async — на следующей лекции (подсказка: `SemaphoreSlim.WaitAsync`).
+> `lock` захватывает **конкретный** поток, а после `await` продолжение может выполнить другой. Это противоречит определению критической секции. Как совмещать блокировки и async — `SemaphoreSlim.WaitAsync` → [[Асинхронная блокировка]].
 
 ## Типичные ошибки
 ```csharp
@@ -73,7 +73,7 @@ int[] results = await Task.WhenAll(readTasks);
 ```
 → [[WhenAll и WhenAny]]. Без `ToArray()` `Select` ленивый: задачи стартуют, только когда последовательность перечислят (например, внутри `WhenAll`). При повторном перечислении запустятся **снова**.
 
-## Трюк лектора: ограничение параллелизма без списка задач
+## Трюк лектора — ограничение параллелизма без списка задач
 ```csharp
 using var semaphore = new SemaphoreSlim(10, 10);
 foreach (var item in items)
@@ -88,6 +88,7 @@ foreach (var item in items)
 for (var i = 0; i < 10; i++)
     await semaphore.WaitAsync();          // забрали все 10 мест ⇒ все задачи завершились
 ```
+С .NET 6 то же самое короче — [[Parallel.ForEachAsync]].
 > [!note] Уточнение
 > На лекции прозвучало, что асинхронный `WaitAsync` «рекурсивный», а синхронный `Wait` тут дал бы дедлок. Точнее так: `SemaphoreSlim` **ни в каком режиме не рекурсивен** и не помнит владельца. 10 захватов подряд проходят, потому что места освобождают **завершившиеся задачи** через `Release`. Разница в том, что `WaitAsync` при этом **не блокирует** поток, а `Wait` занимал бы поток пула всё время ожидания.
 
@@ -97,4 +98,4 @@ for (var i = 0; i < 10; i++)
 - Асинхронность **не делает код быстрее**, она **не даёт блокировать** поток.
 
 ## Связи
-[[Асинхронность]] · [[Исключения в задачах]] · [[WhenAll и WhenAny]] · [[Task Parallel Library]] · [[Лекция 7 — Task API и async-await]]
+[[Асинхронность]] · [[Исключения в задачах]] · [[WhenAll и WhenAny]] · [[Асинхронная блокировка]] · [[ConfigureAwait(false)]] · [[CancellationToken]] · [[IAsyncEnumerable и await foreach]] · [[Parallel.ForEachAsync]] · [[Task Parallel Library]] · [[Лекция 7 — Task API и async-await]]

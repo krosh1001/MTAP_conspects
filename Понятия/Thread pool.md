@@ -44,7 +44,7 @@ aliases: [ThreadPool, Пул потоков, Тредпул, QueueUserWorkItem]
 - **Push**: спать, пока не разбудят событием (`Monitor.Pulse`, подписка у брокера) → [[Monitor.Wait и Monitor.Pulse]].
 
 ## Сколько потоков
-Количество потоков среда .NET выставляет и **меняет автоматически** в зависимости от нагрузки. Логичный базовый ориентир — **число ядер**: столько потоков реально работает параллельно. Подробнее — в теме про асинхронность.
+Количество потоков среда .NET выставляет и **меняет автоматически** в зависимости от нагрузки. Логичный базовый ориентир — **число ядер**: столько потоков реально работает параллельно. Пороги задаются `ThreadPool.SetMinThreads` / `SetMaxThreads` → [[MinThreads и MaxThreads]].
 
 ## В коде
 ```csharp
@@ -53,4 +53,4 @@ ThreadPool.QueueUserWorkItem(_ => Console.WriteLine(100));
 Принимает делегат, который выполнится на воркере пула. Руками так пишут редко: удобнее [[Parallel.Invoke]], `Parallel.For`, `Task.Run` → [[Thread и Task]].
 
 ## Связи
-[[Thread pool starvation]] · [[Work stealing]] · [[Producer-consumer]] · [[Channels и BlockingCollection]] · [[Лекция 5 — Thread pool и data parallelism]]
+[[Thread pool starvation]] · [[Work stealing]] · [[MinThreads и MaxThreads]] · [[Producer-consumer]] · [[Channels и BlockingCollection]] · [[Лекция 5 — Thread pool и data parallelism]]

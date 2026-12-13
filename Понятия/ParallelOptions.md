@@ -1,6 +1,6 @@
 ---
 tags: [мтап, понятие, лекция5, блок2]
-aliases: [MaxDegreeOfParallelism, CancellationToken, TaskScheduler, Степень параллелизма, Graceful shutdown]
+aliases: [MaxDegreeOfParallelism, TaskScheduler, Степень параллелизма, Graceful shutdown]
 ---
 
 # ParallelOptions
@@ -17,10 +17,10 @@ aliases: [MaxDegreeOfParallelism, CancellationToken, TaskScheduler, Степен
 - Альтернатива грубому `Thread.Abort` (убийство потока снаружи, `ThreadAbortException` посреди кода — сейчас запрещено) → [[Thread и Task]].
 - По сути это «флажок», который код сам проверяет в цикле: пора заканчивать — выходим.
 - На сигнал можно не реагировать, но лучше реагировать: иначе создадите себе проблемы.
-- Останавливают через `CancellationTokenSource.Cancel()`. Подробнее — на следующих лекциях.
+- Останавливают через `CancellationTokenSource.Cancel()`. Подробно — на лекции 8 → [[CancellationToken]].
 
 ## TaskScheduler
 Управляет тем, **как задачи раскладываются** на исполнение: по одному, пачками, в каком порядке. Близко к [[Partitioners]].
 
 ## Связи
-[[Parallel.Invoke]] · [[Parallel.For и Parallel.ForEach]] · [[Partitioners]] · [[Лекция 5 — Thread pool и data parallelism]]
+[[Parallel.Invoke]] · [[Parallel.For и Parallel.ForEach]] · [[Parallel.ForEachAsync]] · [[Partitioners]] · [[CancellationToken]] · [[Лекция 5 — Thread pool и data parallelism]]

@@ -6,7 +6,7 @@ aliases: [Лекция 7]
 
 # Лекция 7 — Task API и async/await (25.11)
 
-[[Лекция 6 — PLINQ и Task Parallel Library|← Лекция 6]] · [[00 Главная|Главная]]
+[[Лекция 6 — PLINQ и Task Parallel Library|← Лекция 6]] · [[00 Главная|Главная]] · [[Лекция 8 — Advanced async|Лекция 8 →]]
 
 > Третий блок. Слайды: *Async*. Код: `TPL_2.zip` (`Program1.cs`, `Program2.cs`). Внутреннее устройство async/await — на лекции 9 (дополнительная).
 
